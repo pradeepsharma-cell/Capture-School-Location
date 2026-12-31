@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="mr">
 <head>
 <base target="_top">
 <meta charset="utf-8">
@@ -62,16 +62,16 @@
 <body>
 <header>
   <h1>📍 School Location Capture</h1>
-  <p>MSMS स्कूल की लोकेशन सीधे शीट में सेव करें</p>
+  <p>MSMS शाळेचे लोकेशन थेट शीटमध्ये सेव्ह करा</p>
   <div class="stats">
-    <div class="stat"><b id="stTotal">–</b><span>कुल स्कूल</span></div>
-    <div class="stat"><b id="stDone">–</b><span>लोकेशन सेव</span></div>
+    <div class="stat"><b id="stTotal">–</b><span>एकूण शाळा</span></div>
+    <div class="stat"><b id="stDone">–</b><span>लोकेशन सेव्ह</span></div>
     <div class="stat"><b id="stPend">–</b><span>बाकी</span></div>
   </div>
 </header>
 
 <main>
-  <div class="card" id="loadingCard"><div class="loading">डेटा लोड हो रहा है…</div></div>
+  <div class="card" id="loadingCard"><div class="loading">डेटा लोड होत आहे…</div></div>
 
   <div class="card hidden" id="selCard">
     <label for="selDiv">Division</label>
@@ -88,7 +88,7 @@
     <span class="pill" id="scPill"></span>
 
     <div class="stack">
-      <a id="openExisting" class="btn ghost hidden" target="_blank" rel="noopener" style="text-decoration:none">🧭 Google Map में Direction खोलें</a>
+      <a id="openExisting" class="btn ghost hidden" target="_blank" rel="noopener" style="text-decoration:none">🧭 Google Map मध्ये दिशा उघडा</a>
       <button class="btn primary" id="btnCapture">📡 Capture School Location</button>
     </div>
 
@@ -102,9 +102,9 @@
     </div>
 
     <details class="manual">
-      <summary>GPS नहीं चल रहा? Google Maps link/coordinates खुद डालें</summary>
-      <input id="manualIn" placeholder="Google Maps link paste करें या 20.0112, 73.7902">
-      <div class="stack"><button class="btn ghost" id="btnManual">Link लगाएं</button></div>
+      <summary>GPS चालत नाही? Google Maps link/coordinates स्वतः टाका</summary>
+      <input id="manualIn" placeholder="Google Maps link paste करा किंवा 20.0112, 73.7902">
+      <div class="stack"><button class="btn ghost" id="btnManual">Link लावा</button></div>
     </details>
 
     <div id="msg"></div>
@@ -132,18 +132,18 @@ function api(action, params, ok, fail){
     else r.saveLocation(params.row, params.school, params.lat, params.lng, params.acc, params.link);
     return;
   }
-  if(!WEB_APP_URL){ fail(new Error('Ye page Apps Script ke Web App link se kholein, ya Index.html me WEB_APP_URL set karein.')); return; }
+  if(!WEB_APP_URL){ fail(new Error('हे पेज Apps Script च्या Web App link वरून उघडा, किंवा Index.html मध्ये WEB_APP_URL सेट करा.')); return; }
   var q = Object.keys(params||{}).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(params[k])}).join('&');
   var cbName = 'cb_' + Date.now() + '_' + Math.floor(Math.random()*1e6);
   var done = false, tag = document.createElement('script');
   function cleanup(){ clearTimeout(tm); try{ delete window[cbName]; }catch(_){ window[cbName]=undefined; } if(tag.parentNode) tag.parentNode.removeChild(tag); }
-  var tm = setTimeout(function(){ if(done) return; done=true; cleanup(); fail(new Error('Server se jawab nahi aaya. Internet check karein, ya Apps Script deployment me "Who has access = Anyone" rakhein.')); }, 25000);
+  var tm = setTimeout(function(){ if(done) return; done=true; cleanup(); fail(new Error('सर्व्हरकडून उत्तर आले नाही. Internet तपासा, किंवा Apps Script deployment मध्ये "Who has access = Anyone" ठेवा.')); }, 25000);
   window[cbName] = function(j){
     if(done) return; done = true; cleanup();
     if(!j || j.ok===false) return fail(new Error((j && j.error) || 'Unknown error'));
     ok(action==='list' ? j.data : j);
   };
-  tag.onerror = function(){ if(done) return; done=true; cleanup(); fail(new Error('Apps Script link khul nahi raha. Deploy me "Who has access = Anyone" aur latest Code.gs ka New version deploy karein.')); };
+  tag.onerror = function(){ if(done) return; done=true; cleanup(); fail(new Error('Apps Script link उघडत नाही. Deploy मध्ये "Who has access = Anyone" ठेवा आणि latest Code.gs चा New version deploy करा.')); };
   tag.src = WEB_APP_URL + '?action=' + action + (q ? '&' + q : '') + '&callback=' + cbName;
   document.head.appendChild(tag);
 }
@@ -156,7 +156,7 @@ function init(){
     stats();
     fill($('selDiv'), uniq(DATA.map(function(x){return x.d})), '-- Select Division --');
   }, function(e){
-    $('loadingCard').innerHTML = '<div class="msg err">Load nahi hua: '+esc(e.message||e)+'</div>';
+    $('loadingCard').innerHTML = '<div class="msg err">लोड झाले नाही: '+esc(e.message||e)+'</div>';
   });
 }
 function stats(){
@@ -200,22 +200,22 @@ function showSchool(){
   $('scName').textContent = cur.s;
   $('scSub').textContent = cur.d + ' › ' + cur.p;
   var pill = $('scPill');
-  if(cur.l){ pill.className='pill ok'; pill.textContent='✔ लोकेशन सेव है'; $('openExisting').href = cur.l; $('openExisting').classList.remove('hidden'); $('btnCapture').innerHTML='📡 नई Location Capture करें (Update)'; }
-  else { pill.className='pill no'; pill.textContent='⚠ लोकेशन बाकी है'; $('openExisting').classList.add('hidden'); $('btnCapture').innerHTML='📡 Capture School Location'; }
+  if(cur.l){ pill.className='pill ok'; pill.textContent='✔ लोकेशन सेव्ह आहे'; $('openExisting').href = cur.l; $('openExisting').classList.remove('hidden'); $('btnCapture').innerHTML='📡 नवीन Location Capture करा (Update)'; }
+  else { pill.className='pill no'; pill.textContent='⚠ लोकेशन बाकी आहे'; $('openExisting').classList.add('hidden'); $('btnCapture').innerHTML='📡 Capture School Location'; }
   $('capBox').classList.add('hidden');
 }
 
 function stopWatch(){ if(watchId!==null){ navigator.geolocation.clearWatch(watchId); watchId=null; } }
 
 function capture(btn, label){
-  if(!navigator.geolocation){ msg('इस ब्राउज़र में GPS सपोर्ट नहीं है। नीचे manual option इस्तेमाल करें।','err'); return; }
+  if(!navigator.geolocation){ msg('या ब्राउझरमध्ये GPS सपोर्ट नाही. खालील manual पर्याय वापरा.','err'); return; }
   stopWatch(); msg('');
-  btn.disabled = true; var old = btn.innerHTML; btn.innerHTML = '<span class="spin"></span> लोकेशन ढूंढ रहे हैं…';
+  btn.disabled = true; var old = btn.innerHTML; btn.innerHTML = '<span class="spin"></span> लोकेशन शोधत आहे…';
   var best = null, finished = false;
   function finish(){
     if(finished) return; finished = true; stopWatch(); clearTimeout(timer);
     btn.disabled = false; btn.innerHTML = old;
-    if(best){ pos = best; render(); } else msg('लोकेशन नहीं मिली। GPS/Location ON करें और दोबारा कोशिश करें।','err');
+    if(best){ pos = best; render(); } else msg('लोकेशन मिळाले नाही. GPS/Location ON करा आणि पुन्हा प्रयत्न करा.','err');
   }
   var timer = setTimeout(finish, 12000);
   watchId = navigator.geolocation.watchPosition(function(p){
@@ -228,7 +228,7 @@ function capture(btn, label){
     if(best){ finish(); return; }
     finished = true; stopWatch(); clearTimeout(timer);
     btn.disabled=false; btn.innerHTML = old;
-    var m = {1:'Location की permission नहीं मिली। Browser/Phone settings में Location Allow करें।',2:'GPS signal नहीं मिला। खुली जगह पर जाएं।',3:'समय समाप्त हो गया, दोबारा कोशिश करें।'}[err.code] || 'Location error';
+    var m = {1:'Location ची permission मिळाली नाही. Browser/Phone settings मध्ये Location Allow करा.',2:'GPS signal मिळाला नाही. मोकळ्या जागी जा.',3:'वेळ संपली, पुन्हा प्रयत्न करा.'}[err.code] || 'Location error';
     msg(m,'err');
   }, {enableHighAccuracy:true, maximumAge:0, timeout:12000});
 }
@@ -236,12 +236,12 @@ function capture(btn, label){
 function render(){
   var map = $('mapPrev');
   if(pos.link){
-    $('coords').innerHTML = '🔗 <b style="word-break:break-all">'+esc(pos.link)+'</b><br>यह Google Maps link शीट में सेव होगा। नीचे <b>Submit Location</b> दबाएं।';
+    $('coords').innerHTML = '🔗 <b style="word-break:break-all">'+esc(pos.link)+'</b><br>हा Google Maps link शीटमध्ये सेव्ह होईल. खाली <b>Submit Location</b> दाबा.';
     map.classList.add('hidden'); map.removeAttribute('src');
   } else {
     var a = Math.round(pos.accuracy||0);
     var cls = a<=20?'acc-good':(a<=50?'acc-mid':'acc-bad');
-    var note = a===0?'manual':(a<=20?'बहुत सटीक':(a<=50?'ठीक-ठाक':'कम सटीक — खुली जगह जाकर Refresh करें'));
+    var note = a===0?'manual':(a<=20?'अतिशय अचूक':(a<=50?'ठीक-ठाक':'कमी अचूक — मोकळ्या जागी जाऊन Refresh करा'));
     $('coords').innerHTML = '📍 <b>'+pos.lat.toFixed(6)+', '+pos.lng.toFixed(6)+'</b><br>Accuracy: <b class="'+cls+'">'+(a?('±'+a+' m'):'—')+'</b> ('+note+')';
     map.classList.remove('hidden');
     map.src = 'https://maps.google.com/maps?q='+pos.lat+','+pos.lng+'&z=17&output=embed';
@@ -255,17 +255,17 @@ $('btnRefresh').onclick = function(){ capture(this); };
 
 $('btnManual').onclick = function(){
   var t = $('manualIn').value.trim();
-  if(!t){ msg('पहले Google Maps link या coordinates डालें।','err'); return; }
+  if(!t){ msg('आधी Google Maps link किंवा coordinates टाका.','err'); return; }
   var m = null;
   if(/^https?:\/\//i.test(t)){
     m = t.match(/@(-?\d{1,2}\.\d+),(-?\d{1,3}\.\d+)/) || t.match(/[?&](?:q|ll|query)=(-?\d{1,2}\.\d+)(?:,|%2C)(-?\d{1,3}\.\d+)/i);
     if(m){ pos = {lat:parseFloat(m[1]), lng:parseFloat(m[2]), accuracy:0}; }
     else if(/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|(www\.)?google\.[a-z.]+\/maps|maps\.google\.[a-z.]+)(\/|\?)/i.test(t) && !/\s/.test(t)){
       pos = {link:t, accuracy:0};
-    } else { msg('सिर्फ Google Maps का link डालें (maps.app.goo.gl/... या google.com/maps/...)।','err'); return; }
+    } else { msg('फक्त Google Maps चा link टाका (maps.app.goo.gl/... किंवा google.com/maps/...).','err'); return; }
   } else {
     m = t.match(/(-?\d{1,2}\.\d+)\s*[,\s]\s*(-?\d{1,3}\.\d+)/);
-    if(!m){ msg('Link या coordinates समझ नहीं आए। उदाहरण: https://maps.app.goo.gl/... या 20.0112, 73.7902','err'); return; }
+    if(!m){ msg('Link किंवा coordinates समजले नाहीत. उदाहरण: https://maps.app.goo.gl/... या 20.0112, 73.7902','err'); return; }
     pos = {lat:parseFloat(m[1]), lng:parseFloat(m[2]), accuracy:0};
   }
   msg(''); render();
@@ -273,8 +273,8 @@ $('btnManual').onclick = function(){
 
 $('btnSave').onclick = function(){
   if(!cur || !pos) return;
-  if(cur.l && !confirm('इस स्कूल की पुरानी लोकेशन बदल दी जाएगी। जारी रखें?')) return;
-  var b = this; b.disabled = true; var old = b.innerHTML; b.innerHTML = '<span class="spin"></span> सेव हो रहा है…';
+  if(cur.l && !confirm('या शाळेचे जुने लोकेशन बदलले जाईल. सुरू ठेवायचे?')) return;
+  var b = this; b.disabled = true; var old = b.innerHTML; b.innerHTML = '<span class="spin"></span> सेव्ह होत आहे…';
   api('save', {row:cur.r, school:cur.s, lat:(pos.lat===undefined?'':pos.lat), lng:(pos.lng===undefined?'':pos.lng), acc:pos.accuracy||0, link:pos.link||''}, function(r){
     b.disabled=false; b.innerHTML=old;
     cur.l = r.link; stats();
@@ -282,9 +282,9 @@ $('btnSave').onclick = function(){
     var saved = cur, keep = cur.r;
     $('selPO').onchange(); $('selSchool').value = keep; cur = saved;
     showSchool(); $('capBox').classList.add('hidden');
-    msg('✅ लोकेशन शीट में सेव हो गई! अब शीट में लिंक पर क्लिक करके directly Google Map खुलेगा।','okm');
+    msg('✅ लोकेशन शीटमध्ये सेव्ह झाले! आता शीटमधील लिंकवर क्लिक केल्यावर थेट Google Map उघडेल.','okm');
   }, function(e){
-    b.disabled=false; b.innerHTML=old; msg('Save नहीं हुआ: '+esc(e.message||e),'err');
+    b.disabled=false; b.innerHTML=old; msg('सेव्ह झाले नाही: '+esc(e.message||e),'err');
   });
 };
 
